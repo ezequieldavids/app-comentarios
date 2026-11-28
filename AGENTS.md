@@ -26,6 +26,12 @@ App web de comentarios y respuestas de un nivel sobre artículos. Cliente-servid
 
 10. Si un punto está en las dudas pendientes de design.md sección 5 o no está definido en la spec, preguntá en vez de decidirlo. Mientras no haya respuesta, usá el supuesto provisional de abajo. (origen: design.md sección 5, dudas pendientes)
 
+## Seguridad de la conexión MCP (Semana 7)
+
+11. El servidor MCP de la base se conecta con el usuario `mcp_readonly`, que solo tiene permiso SELECT sobre `app_comentarios`. Nunca uses el usuario `root` ni un usuario con permisos de escritura para que el agente lea el esquema. (origen: lectura Semana 7, sección 9 — permiso mínimo)
+12. Las credenciales del servidor MCP viven en `.env` (fuera del repositorio, en `.gitignore`) o en la config no versionada del Host. Nunca las escribas en `.mcp.json`, en el código ni en ningún archivo que se commitee. (origen: lectura Semana 7, sección 9)
+13. El agente puede leer el esquema y correr SELECT libremente. Cualquier INSERT, UPDATE o DELETE sobre la base queda deshabilitado en el servidor MCP (modo solo lectura) hasta que una persona lo habilite explícitamente y lo apruebe caso por caso. (origen: lectura Semana 7, sección 9 — aprobación humana para escrituras)
+
 ## Supuestos provisionales (decididos en design.md, sección 5)
 
 - El límite de 500 se cuenta por símbolo visible, descartando espacios del principio y del final.
